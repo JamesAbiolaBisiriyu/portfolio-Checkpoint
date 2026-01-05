@@ -1,107 +1,668 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>My Portfolio</title>
-</head>
+<html lang="en" class="portfolio-html">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creative Portfolio | Web Developer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ===== CSS RESET & BASE STYLES ===== */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      
+      body {
+        font-family: 'Roboto', sans-serif;
+        line-height: 1.6;
+        color: #333;
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        min-height: 100vh;
+        padding-bottom: 60px;
+      }
+      
+      /* ===== HEADER & NAVBAR ===== */
+      .portfolio-header {
+        background: linear-gradient(90deg, #2c3e50, #4a6491);
+        color: white;
+        padding: 1rem 2rem;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+      
+      .portfolio-navbar {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      
+      .nav-list {
+        display: flex;
+        list-style: none;
+        gap: 2.5rem;
+        padding: 0;
+        margin: 0;
+      }
+      
+      .nav-item {
+        position: relative;
+        transition: transform 0.3s ease;
+      }
+      
+      .nav-item:hover {
+        transform: translateY(-3px);
+      }
+      
+      .nav-link {
+        text-decoration: none;
+        color: white;
+        font-weight: 500;
+        font-size: 1.1rem;
+        padding: 0.5rem 0;
+        transition: color 0.3s ease;
+        display: inline-block;
+      }
+      
+      .nav-link:hover {
+        color: #64b5f6;
+      }
+      
+      .nav-link::after {
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 3px;
+        background: #64b5f6;
+        bottom: 0;
+        left: 0;
+        transition: width 0.3s ease;
+        border-radius: 2px;
+      }
+      
+      .nav-link:hover::after {
+        width: 100%;
+      }
+      
+      /* ===== MAIN CONTENT ===== */
+      .portfolio-main {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem;
+      }
+      
+      .portfolio-section {
+        background-color: white;
+        border-radius: 12px;
+        padding: 2.5rem;
+        margin-bottom: 2.5rem;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border-left: 5px solid #4a6491;
+      }
+      
+      .portfolio-section:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+      }
+      
+      .section-title {
+        color: #2c3e50;
+        margin-bottom: 1.5rem;
+        padding-bottom: 0.75rem;
+        border-bottom: 2px solid #eaeaea;
+        font-weight: 700;
+        position: relative;
+      }
+      
+      .section-title::after {
+        content: '';
+        position: absolute;
+        width: 80px;
+        height: 3px;
+        background: #64b5f6;
+        bottom: -2px;
+        left: 0;
+        border-radius: 2px;
+      }
+      
+      /* ===== HOME SECTION ===== */
+      #home {
+        text-align: center;
+        background: linear-gradient(135deg, #4a6491, #2c3e50);
+        color: white;
+        border-left-color: #64b5f6;
+      }
+      
+      #home .section-title {
+        color: white;
+        border-bottom-color: rgba(255, 255, 255, 0.2);
+      }
+      
+      #home .section-title::after {
+        background: #ffcc80;
+      }
+      
+      .intro-text {
+        font-size: 1.25rem;
+        max-width: 700px;
+        margin: 1rem auto 2rem;
+        opacity: 0.9;
+      }
+      
+      /* ===== VIDEO SECTION ===== */
+      #video {
+        text-align: center;
+      }
+      
+      .video-container {
+        position: relative;
+        max-width: 300px;
+        margin: 2rem auto 0;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      }
+      
+      .portfolio-video {
+        width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 12px;
+      }
+      
+      .video-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.4);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        color: white;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        border-radius: 12px;
+      }
+      
+      .video-container:hover .video-overlay {
+        opacity: 1;
+      }
+      
+      .video-title {
+        font-size: 1.8rem;
+        margin-bottom: 1rem;
+        font-weight: 700;
+      }
+      
+      .video-description {
+        font-size: 1.1rem;
+        max-width: 80%;
+        text-align: center;
+      }
+      
+      .video-controls {
+        margin-top: 1.5rem;
+        display: flex;
+        gap: 1rem;
+      }
+      
+      .video-btn {
+        background: rgba(255, 255, 255, 0.2);
+        border: 2px solid white;
+        color: white;
+        padding: 0.7rem 1.5rem;
+        border-radius: 50px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        backdrop-filter: blur(5px);
+      }
+      
+      .video-btn:hover {
+        background: white;
+        color: #2c3e50;
+        transform: scale(1.05);
+      }
+      
+      /* ===== ABOUT SECTION ===== */
+      .skills-list {
+        list-style-type: none;
+        margin: 1.5rem 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+      
+      .skill-item {
+        background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+        padding: 0.75rem 1.5rem;
+        border-radius: 50px;
+        font-weight: 500;
+        color: #1565c0;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        transition: transform 0.2s ease;
+      }
+      
+      .skill-item:hover {
+        transform: scale(1.05);
+      }
+      
+      .audio-player {
+        margin-top: 2rem;
+        width: 100%;
+        max-width: 500px;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      }
+      
+      /* ===== WORK SECTION ===== */
+      .work-list {
+        list-style-type: none;
+        counter-reset: work-counter;
+        margin-left: 1.5rem;
+      }
+      
+      .work-list li {
+        counter-increment: work-counter;
+        margin-bottom: 1.25rem;
+        padding-left: 3rem;
+        position: relative;
+      }
+      
+      .work-list li::before {
+        content: counter(work-counter);
+        position: absolute;
+        left: 0;
+        top: 0;
+        background: #4a6491;
+        color: white;
+        width: 2rem;
+        height: 2rem;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+      }
+      
+      /* ===== RESUME SECTION ===== */
+      .resume-table {
+        width: 100%;
+        border-collapse: collapse;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+        margin-top: 1.5rem;
+      }
+      
+      .resume-table th {
+        background: #4a6491;
+        color: white;
+        padding: 1rem;
+        text-align: left;
+      }
+      
+      .resume-table td {
+        padding: 1rem;
+        border-bottom: 1px solid #eaeaea;
+      }
+      
+      .resume-table tr:nth-child(even) {
+        background-color: #f8f9fa;
+      }
+      
+      .resume-table tr:hover {
+        background-color: #e3f2fd;
+      }
+      
+      /* ===== CONTACT SECTION ===== */
+      .contact-form {
+        max-width: 700px;
+        margin-top: 1.5rem;
+      }
+      
+      .form-group {
+        margin-bottom: 1.5rem;
+      }
+      
+      .form-label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+        color: #2c3e50;
+      }
+      
+      .form-input, .form-textarea {
+        width: 100%;
+        padding: 0.85rem;
+        border: 2px solid #ddd;
+        border-radius: 8px;
+        font-family: 'Roboto', sans-serif;
+        font-size: 1rem;
+        transition: border-color 0.3s ease;
+      }
+      
+      .form-input:focus, .form-textarea:focus {
+        border-color: #4a6491;
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(74, 100, 145, 0.2);
+      }
+      
+      .form-textarea {
+        min-height: 150px;
+        resize: vertical;
+      }
+      
+      .submit-button {
+        background: linear-gradient(135deg, #4a6491, #2c3e50);
+        color: white;
+        border: none;
+        padding: 0.9rem 2rem;
+        border-radius: 8px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+      
+      .submit-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 12px rgba(74, 100, 145, 0.3);
+      }
+      
+      .submit-button:active {
+        transform: translateY(0);
+      }
+      
+      /* ===== FOOTER ===== */
+      .portfolio-footer {
+        background: #2c3e50;
+        color: white;
+        text-align: center;
+        padding: 2rem;
+        margin-top: 3rem;
+        position: fixed;
+        bottom: 0;
+        width: 100%;
+      }
+      
+      .footer-text {
+        opacity: 0.8;
+        font-size: 0.95rem;
+      }
+      
+      /* ===== RESPONSIVE DESIGN ===== */
+      @media (max-width: 768px) {
+        .portfolio-main {
+          padding: 1rem;
+        }
+        
+        .portfolio-section {
+          padding: 1.5rem;
+        }
+        
+        .nav-list {
+          gap: 1.5rem;
+        }
+        
+        .nav-link {
+          font-size: 1rem;
+        }
+        
+        .skills-list {
+          justify-content: center;
+        }
+        
+        .video-title {
+          font-size: 1.5rem;
+        }
+        
+        .video-description {
+          font-size: 1rem;
+        }
+      }
+      
+      @media (max-width: 576px) {
+        .portfolio-header {
+          padding: 1rem;
+        }
+        
+        .nav-list {
+          flex-direction: column;
+          gap: 1rem;
+        }
+        
+        .nav-item {
+          width: 100%;
+          text-align: center;
+        }
+        
+        .portfolio-section {
+          padding: 1.25rem;
+        }
+        
+        .work-list li {
+          padding-left: 2.5rem;
+        }
+        
+        .video-overlay {
+          opacity: 1;
+          background: rgba(0, 0, 0, 0.6);
+        }
+        
+        .video-title {
+          font-size: 1.3rem;
+        }
+        
+        .video-description {
+          font-size: 0.9rem;
+        }
+      }
+    </style>
+  </head>
 
-<body>
-
+  <body class="portfolio-body">
     <!-- ===== HEADER & NAVBAR ===== -->
-    <header>
-        <nav>
-            <ul>
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#work">Work</a></li>
-                <li><a href="#resume">Resume</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
+    <header class="portfolio-header">
+      <nav class="portfolio-navbar">
+        <ul class="nav-list">
+          <li class="nav-item">
+            <a href="#home" class="nav-link"><i class="fas fa-home"></i> Home</a>
+          </li>
+          <li class="nav-item">
+            <a href="#video" class="nav-link"><i class="fas fa-video"></i> Video</a>
+          </li>
+          <li class="nav-item">
+            <a href="#about" class="nav-link"><i class="fas fa-user"></i> About</a>
+          </li>
+          <li class="nav-item">
+            <a href="#work" class="nav-link"><i class="fas fa-briefcase"></i> Work</a>
+          </li>
+          <li class="nav-item">
+            <a href="#resume" class="nav-link"><i class="fas fa-file-alt"></i> Resume</a>
+          </li>
+          <li class="nav-item">
+            <a href="#contact" class="nav-link"><i class="fas fa-envelope"></i> Contact</a>
+          </li>
+        </ul>
+      </nav>
     </header>
 
-    <!-- ===== HOME SECTION ===== -->
-    <main>
-        <section id="home">
-            <h1>Welcome to My Portfolio</h1>
-            <p>Hello! I am a web development student learning HTML.</p>
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="portfolio-main">
+      <!-- ===== HOME SECTION ===== -->
+      <section id="home" class="portfolio-section home-section">
+        <h1 class="section-title main-title">Welcome to My Creative Portfolio</h1>
+        <p class="intro-text">Hello! I'm a passionate web development student dedicated to creating beautiful and functional websites. I love learning HTML, CSS, and JavaScript to bring ideas to life on the web.</p>
+        <a href="#video" class="video-cta">
+          <button class="submit-button" style="margin-top: 1rem;">
+            <i class="fas fa-play-circle"></i> Watch My Introduction Video
+          </button>
+        </a>
+      </section>
 
-            
-        </section>
+      <!-- ===== VIDEO SECTION ===== -->
+      <section id="video" class="portfolio-section video-section">
+        <h2 class="section-title">My Introduction Video</h2>
+        <p>Watch this short video to learn more about my journey into web development and my passion for creating digital experiences.</p>
+        
+        <div class="video-container">
+          <video class="portfolio-video" poster="https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" controls>
+            <!-- Replace with your own video file -->
+            <source src="./video/My Dev Journey.mp4" type="video/mp4">
+            <!-- <source src="./videos/intro-video.webm" type="video/webm"> -->
+            Your browser does not support the video tag.
+          </video>
+          
+          <div class="video-overlay">
+            <h3 class="video-title">My Web Dev Journey</h3>
+            <p class="video-description">A brief introduction to my passion for coding and web development</p>
+            <div class="video-controls">
+              <button class="video-btn play-btn" onclick="playVideo()">
+                <i class="fas fa-play"></i> Play
+              </button>
+              <button class="video-btn pause-btn" onclick="pauseVideo()">
+                <i class="fas fa-pause"></i> Pause
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <div class="video-details">
+          <h3 style="margin-top: 2rem; color: #2c3e50;">What This Video Covers:</h3>
+          <ul style="list-style-type: none; margin-top: 1rem;">
+            <li style="padding: 0.5rem 0; border-bottom: 1px dashed #eee;">
+              <i class="fas fa-check-circle" style="color: #4CAF50; margin-right: 10px;"></i>
+              My journey into web development
+            </li>
+            <li style="padding: 0.5rem 0; border-bottom: 1px dashed #eee;">
+              <i class="fas fa-check-circle" style="color: #4CAF50; margin-right: 10px;"></i>
+              Projects I've worked on
+            </li>
+            <li style="padding: 0.5rem 0; border-bottom: 1px dashed #eee;">
+              <i class="fas fa-check-circle" style="color: #4CAF50; margin-right: 10px;"></i>
+              My learning process and resources
+            </li>
+            <li style="padding: 0.5rem 0;">
+              <i class="fas fa-check-circle" style="color: #4CAF50; margin-right: 10px;"></i>
+              Future goals and aspirations
+            </li>
+          </ul>
+        </div>
+      </section>
 
-        <!-- ===== ABOUT SECTION ===== -->
-        <section id="about">
-            <h2>About Me</h2>
-            <p>I am passionate about web development and technology.</p>
+      <!-- ===== ABOUT SECTION ===== -->
+      <section id="about" class="portfolio-section about-section">
+        <h2 class="section-title">About Me</h2>
+        <p>I am a creative web developer with a passion for clean design and user-friendly interfaces. Technology and web development are not just my studies, they're my passion.</p>
 
-            <h3>My Skills</h3>
-            <ul>
-                <li>HTML</li>
-                <li>CSS (learning)</li>
-                <li>JavaScript (learning)</li>
-            </ul>
+        <h3 class="skills-title">My Skills</h3>
+        <ul class="skills-list">
+          <li class="skill-item">HTML5</li>
+          <li class="skill-item">CSS3 (currently mastering)</li>
+          <li class="skill-item">JavaScript (learning)</li>
+          <li class="skill-item">Responsive Design</li>
+          <li class="skill-item">UI/UX Principles</li>
+          <li class="skill-item">Video Editing Basics</li>
+        </ul>
 
-            <!-- Audio -->
-            <audio controls>
-                <source src="./audio/Lade_-_Adulthood_Anthem.mp3" type="audio/mp3">
-                Your browser does not support audio.
-            </audio>
-        </section>
+        <!-- Audio -->
+        <div class="audio-container">
+          <h3 class="audio-title">My Coding Anthem</h3>
+          <audio controls class="audio-player">
+            <source src="./audio/Lade_-_Adulthood_Anthem.mp3" type="audio/mp3" />
+            Your browser does not support audio.
+          </audio>
+        </div>
+      </section>
 
-        <!-- ===== WORK SECTION ===== -->
-        <section id="work">
-            <h2>My Work</h2>
+      <!-- ===== WORK SECTION ===== -->
+      <section id="work" class="portfolio-section work-section">
+        <h2 class="section-title">My Projects</h2>
+        <ol class="work-list">
+          <li class="work-item"><strong>Personal Portfolio Website</strong> - A responsive portfolio to showcase my work and skills</li>
+          <li class="work-item"><strong>Simple Blog Page</strong> - A clean, minimal blog layout with article categories</li>
+          <li class="work-item"><strong>Form Design Project</strong> - An interactive form with validation and user-friendly UI</li>
+          <li class="work-item"><strong>CSS Animation Showcase</strong> - A collection of creative CSS animations and transitions</li>
+          <li class="work-item"><strong>Video Portfolio Integration</strong> - Adding multimedia elements to web projects</li>
+        </ol>
+      </section>
 
-            <ol>
-                <li>Personal Portfolio Website</li>
-                <li>Simple Blog Page</li>
-                <li>Form Design Project</li>
-            </ol>
-        </section>
 
-        <!-- ===== RESUME SECTION ===== -->
-        <section id="resume">
-            <h2>Resume</h2>
 
-            <table border="1">
-                <tr>
-                    <th>Year</th>
-                    <th>Experience</th>
-                </tr>
-                <tr>
-                    <td>2024</td>
-                    <td>Started Learning Web Development</td>
-                </tr>
-                <tr>
-                    <td>2025</td>
-                    <td>Built HTML Projects</td>
-                </tr>
-            </table>
-        </section>
+      <!-- ===== CONTACT SECTION ===== -->
+      <section id="contact" class="portfolio-section contact-section">
+        <h2 class="section-title">Get In Touch</h2>
+        <p>Feel free to reach out for collaborations, questions, or just to say hello!</p>
 
-        <!-- ===== CONTACT SECTION ===== -->
-        <section id="contact">
-            <h2>Contact Me</h2>
-
-            <form>
-                <label for="name">Name:</label><br>
-                <input type="text" id="name" name="name"><br><br>
-
-                <label for="email">Email:</label><br>
-                <input type="email" id="email" name="email"><br><br>
-
-                <label for="message">Message:</label><br>
-                <textarea id="message" name="message"></textarea><br><br>
-
-                <input type="submit" value="Send">
-            </form>
-        </section>
+        <form class="contact-form">
+          <div class="form-group">
+            <label for="name" class="form-label">Name:</label>
+            <input type="text" id="name" name="name" class="form-input" placeholder="Enter your name" required />
+          </div>
+          
+          <div class="form-group">
+            <label for="email" class="form-label">Email:</label>
+            <input type="email" id="email" name="email" class="form-input" placeholder="Enter your email" required />
+          </div>
+          
+          <div class="form-group">
+            <label for="message" class="form-label">Message:</label>
+            <textarea id="message" name="message" class="form-textarea" placeholder="Your message here..."></textarea>
+          </div>
+          
+          <button type="submit" class="submit-button"><i class="fas fa-paper-plane"></i> Send Message</button>
+        </form>
+      </section>
     </main>
 
     <!-- ===== FOOTER ===== -->
-    <footer>
-        <p>&copy; 2025 My Portfolio. All rights reserved.</p>
+    <footer class="portfolio-footer">
+      <p class="footer-text">&copy; 2025 Creative Portfolio. All rights reserved. | Designed with <i class="fas fa-heart" style="color: #ff6b6b;"></i> by a Bisiriyu A. James</p>
     </footer>
 
-</body>
+    <script>
+      // JavaScript for video controls
+      const video = document.querySelector('.portfolio-video');
+      
+      function playVideo() {
+        video.play();
+        document.querySelector('.video-overlay').style.opacity = '0';
+      }
+      
+      function pauseVideo() {
+        video.pause();
+      }
+      
+      // Show overlay when video is paused
+      video.addEventListener('pause', function() {
+        document.querySelector('.video-overlay').style.opacity = '1';
+      });
+      
+      // Hide overlay when video is playing
+      video.addEventListener('play', function() {
+        document.querySelector('.video-overlay').style.opacity = '0';
+      });
+      
+      // Show overlay when video ends
+      video.addEventListener('ended', function() {
+        document.querySelector('.video-overlay').style.opacity = '1';
+        document.querySelector('.video-title').textContent = 'Video Ended';
+        document.querySelector('.video-description').textContent = 'Thanks for watching! Want to see it again?';
+      });
+    </script>
+  </body>
 </html>
