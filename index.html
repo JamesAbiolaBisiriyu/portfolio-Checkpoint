@@ -243,6 +243,7 @@
         display: flex;
         flex-wrap: wrap;
         gap: 1rem;
+        cursor: pointer;
       }
       
       .skill-item {
@@ -273,6 +274,7 @@
         list-style-type: none;
         counter-reset: work-counter;
         margin-left: 1.5rem;
+        cursor: pointer;
       }
       
       .work-list li {
@@ -506,7 +508,7 @@
       <!-- ===== HOME SECTION ===== -->
       <section id="home" class="portfolio-section home-section">
         <h1 class="section-title main-title">Welcome to My Creative Portfolio</h1>
-        <p class="intro-text">Hello! I'm a passionate web development student dedicated to creating beautiful and functional websites. I love learning HTML, CSS, and JavaScript to bring ideas to life on the web.</p>
+        <p class="intro-text">Hello! I'm James Abiola Bisiriyu, a passionate web development student at GOMYCODE, I am dedicated to creating beautiful and functional websites. I love learning HTML, CSS, and JavaScript to bring ideas to life on the web.</p>
         <a href="#video" class="video-cta">
           <button class="submit-button" style="margin-top: 1rem;">
             <i class="fas fa-play-circle"></i> Watch My Introduction Video
@@ -556,10 +558,10 @@
               <i class="fas fa-check-circle" style="color: #4CAF50; margin-right: 10px;"></i>
               My learning process and resources
             </li>
-            <li style="padding: 0.5rem 0;">
+            <!-- <li style="padding: 0.5rem 0;">
               <i class="fas fa-check-circle" style="color: #4CAF50; margin-right: 10px;"></i>
               Future goals and aspirations
-            </li>
+            </li> -->
           </ul>
         </div>
       </section>
@@ -660,8 +662,8 @@
       // Show overlay when video ends
       video.addEventListener('ended', function() {
         document.querySelector('.video-overlay').style.opacity = '1';
-        document.querySelector('.video-title').textContent = 'Video Ended';
-        document.querySelector('.video-description').textContent = 'Thanks for watching! Want to see it again?';
+        document.querySelector('.video-title').textContent = '';
+        document.querySelector('.video-description').textContent = '';
       });
     </script>
   </body>
