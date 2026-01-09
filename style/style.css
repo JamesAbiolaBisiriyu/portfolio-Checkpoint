@@ -1,0 +1,375 @@
+/* ===== CSS RESET & BASE STYLES ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Roboto', sans-serif;
+  line-height: 1.6;
+  color: #333;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  min-height: 100vh;
+  padding-bottom: 60px;
+}
+
+/* ===== MAIN CONTENT ===== */
+.portfolio-main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.portfolio-section {
+  background-color: white;
+  border-radius: 12px;
+  padding: 2.5rem;
+  margin-bottom: 2.5rem;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border-left: 5px solid #4a6491;
+}
+
+.portfolio-section:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+
+.section-title {
+  color: #2c3e50;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid #eaeaea;
+  font-weight: 700;
+  position: relative;
+}
+
+.section-title::after {
+  content: '';
+  position: absolute;
+  width: 80px;
+  height: 3px;
+  background: #64b5f6;
+  bottom: -2px;
+  left: 0;
+  border-radius: 2px;
+}
+
+/* ===== HOME SECTION ===== */
+#home {
+  text-align: center;
+  background: linear-gradient(135deg, #4a6491, #2c3e50);
+  color: white;
+  border-left-color: #64b5f6;
+}
+
+#home .section-title {
+  color: white;
+  border-bottom-color: rgba(255, 255, 255, 0.2);
+}
+
+#home .section-title::after {
+  background: #ffcc80;
+}
+
+.intro-text {
+  font-size: 1.25rem;
+  max-width: 700px;
+  margin: 1rem auto 2rem;
+  opacity: 0.9;
+}
+
+/* ===== VIDEO SECTION ===== */
+#video {
+  text-align: center;
+}
+
+.video-container {
+  position: relative;
+  max-width: 300px;
+  margin: 2rem auto 0;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.portfolio-video {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+}
+
+.video-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  border-radius: 12px;
+}
+
+.video-container:hover .video-overlay {
+  opacity: 1;
+}
+
+.video-title {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+.video-description {
+  font-size: 1.1rem;
+  max-width: 80%;
+  text-align: center;
+}
+
+.video-controls {
+  margin-top: 1.5rem;
+  display: flex;
+  gap: 1rem;
+}
+
+.video-btn {
+  background: rgba(255, 255, 255, 0.2);
+  border: 2px solid white;
+  color: white;
+  padding: 0.7rem 1.5rem;
+  border-radius: 50px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(5px);
+}
+
+.video-btn:hover {
+  background: white;
+  color: #2c3e50;
+  transform: scale(1.05);
+}
+
+/* ===== ABOUT SECTION ===== */
+.skills-list {
+  list-style-type: none;
+  margin: 1.5rem 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  cursor: pointer;
+}
+
+.skill-item {
+  background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+  padding: 0.75rem 1.5rem;
+  border-radius: 50px;
+  font-weight: 500;
+  color: #1565c0;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease;
+}
+
+.skill-item:hover {
+  transform: scale(1.05);
+}
+
+.audio-player {
+  margin-top: 2rem;
+  width: 100%;
+  max-width: 500px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* ===== WORK SECTION ===== */
+.work-list {
+  list-style-type: none;
+  counter-reset: work-counter;
+  margin-left: 1.5rem;
+  cursor: pointer;
+}
+
+.work-list li {
+  counter-increment: work-counter;
+  margin-bottom: 1.25rem;
+  padding-left: 3rem;
+  position: relative;
+}
+
+.work-list li::before {
+  content: counter(work-counter);
+  position: absolute;
+  left: 0;
+  top: 0;
+  background: #4a6491;
+  color: white;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+/* ===== RESUME SECTION ===== */
+.resume-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+  margin-top: 1.5rem;
+}
+
+.resume-table th {
+  background: #4a6491;
+  color: white;
+  padding: 1rem;
+  text-align: left;
+}
+
+.resume-table td {
+  padding: 1rem;
+  border-bottom: 1px solid #eaeaea;
+}
+
+.resume-table tr:nth-child(even) {
+  background-color: #f8f9fa;
+}
+
+.resume-table tr:hover {
+  background-color: #e3f2fd;
+}
+
+/* ===== CONTACT SECTION ===== */
+.contact-form {
+  max-width: 700px;
+  margin-top: 1.5rem;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  color: #2c3e50;
+}
+
+.form-input, .form-textarea {
+  width: 100%;
+  padding: 0.85rem;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+}
+
+.form-input:focus, .form-textarea:focus {
+  border-color: #4a6491;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(74, 100, 145, 0.2);
+}
+
+.form-textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+.submit-button {
+  background: linear-gradient(135deg, #4a6491, #2c3e50);
+  color: white;
+  border: none;
+  padding: 0.9rem 2rem;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.submit-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(74, 100, 145, 0.3);
+}
+
+.submit-button:active {
+  transform: translateY(0);
+}
+
+/* ===== FOOTER ===== */
+.portfolio-footer {
+  background: #2c3e50;
+  color: white;
+  text-align: center;
+  padding: 2rem;
+  margin-top: 3rem;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+}
+
+.footer-text {
+  opacity: 0.8;
+  font-size: 0.95rem;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 768px) {
+  .portfolio-main {
+    padding: 1rem;
+  }
+  
+  .portfolio-section {
+    padding: 1.5rem;
+  }
+  
+  .skills-list {
+    justify-content: center;
+  }
+  
+  .video-title {
+    font-size: 1.5rem;
+  }
+  
+  .video-description {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .portfolio-section {
+    padding: 1.25rem;
+  }
+  
+  .work-list li {
+    padding-left: 2.5rem;
+  }
+  
+  .video-overlay {
+    opacity: 1;
+    background: rgba(0, 0, 0, 0.6);
+  }
+  
+  .video-title {
+    font-size: 1.3rem;
+  }
+  
+  .video-description {
+    font-size: 0.9rem;
+  }
+}
